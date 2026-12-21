@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100f1d" />
+    <title>Coast Run · Bhomic's Arcade</title>
+    <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../theme.css" />
+    <script defer src="../theme.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="back" href="../#home"><span aria-hidden="true">←</span> Back to portfolio</a>
+        <span class="arcade"><span aria-hidden="true">✦</span> Bhomic's arcade</span>
+      </header>
+      <h1>Coast Run<span>.</span></h1>
+      <p id="intro">Hop over cones and bollards along the Vizag seafront. How far can you run?</p>
+      <section class="machine" aria-label="Coast Run game">
+        <div class="display">
+          <div class="scores">
+            <div><span>Distance</span><b id="score">000</b><small>m</small></div>
+            <div><span>Best</span><b id="best">000</b><small>m</small></div>
+          </div>
+          <div class="screen" id="screen">
+            <canvas
+              id="world"
+              width="600"
+              height="220"
+              role="img"
+              aria-label="A runner jumping over obstacles on the Vizag promenade."
+              >Use the controls below to play Coast Run.</canvas
+            >
+            <div class="panel" id="panel">
+              <div class="panel-inner">
+                <p id="eyebrow">RK Beach · Visakhapatnam</p>
+                <h2 id="panel-title">Ready to run?</h2>
+                <button id="panel-action" class="primary">
+                  <span id="panel-arrow" aria-hidden="true">▶</span>
+                  <span id="panel-button-text">Start run</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" id="jump" disabled><span aria-hidden="true">↑</span> Jump</button>
+          <button type="button" id="pause" disabled>Pause</button>
+          <button type="button" id="restart" disabled>Restart</button>
+        </div>
+      </section>
+      <p class="keys" id="keys">
+        <kbd>Space</kbd> or <kbd>↑</kbd> to jump <span aria-hidden="true">·</span> <kbd>P</kbd> to
+        pause <span aria-hidden="true">·</span> or tap the scene to jump.
+      </p>
+      <p class="sr" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+    </main>
+  </body>
+</html>

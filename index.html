@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff9e9" />
+    <meta
+      name="description"
+      content="Explore Sakkuru Bhomic’s pixel-art portfolio from Visakhapatnam. Try the attendance planner, play Coast Run and browse his projects."
+    />
+    <title>Bhomic.dev · Sakkuru Bhomic’s portfolio</title>
+    <link rel="icon" href="assets/avatar.svg" />
+    <link rel="preload" as="font" type="font/ttf" href="assets/pixelify.ttf" crossorigin />
+    <script defer src="desk.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <script defer src="theme.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="contributions.css" />
+    <script defer src="app.js"></script>
+    <script defer src="audio.js"></script>
+    <script defer src="contributions.js"></script>
+  </head>
+  <body id="home">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-game" viewBox="0 0 28 24">
+        <path fill="#211c27" d="M5 3h18v2h2v3h2v12h-2v2h-5v-2h-2v-2h-8v2H8v2H3v-2H1V8h2V5h2z" />
+        <path fill="#9d77ff" d="M5 7h2V5h14v2h2v3h2v10h-4v-2h-2v-2H9v2H7v2H3V10h2z" />
+        <path fill="#d0bbff" d="M7 5h14v2H7zM5 7h2v3H5z" />
+        <path fill="#211c27" d="M7 8h2v2h2v2H9v2H7v-2H5v-2h2zM19 8h3v3h-3zm-4 4h3v3h-3z" />
+        <path fill="#fff6dc" d="M19 8h2v2h-2zm-4 4h2v2h-2z" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path fill="#231e25" d="M1 3h10v2h2v1h9v3h2v5h-1v5h-1v2H0V4h1z" />
+        <path fill="#ff9248" d="M2 5h8v2h2v1h8v1H4v4H3v4H2z" />
+        <path fill="#ffce42" d="M6 11h16v2h-1v5h-1v1H4v-4h1v-3h1z" />
+        <path fill="#fff7a2" d="M6 11h16v1H6z" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          d="M19 10c0 4-7 12-7 12S5 14 5 10a7 7 0 1 1 14 0Z"
+        />
+        <circle cx="12" cy="10" r="2" fill="currentColor" />
+      </symbol>
+      <symbol
+        id="i-arrow"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 12h15m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol
+        id="i-external"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 19 18 6M7 6h11v11" />
+      </symbol>
+      <symbol
+        id="i-file"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 3h8l4 4v14H6zM13 3v5h5M9 12h6m-6 4h6" />
+      </symbol>
+      <symbol
+        id="i-volume"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 9h4l5-4v14l-5-4H3zm13-1c2 2 2 6 0 8m3-11c4 4 4 10 0 14" />
+      </symbol>
+      <symbol
+        id="i-mute"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 9h4l5-4v14l-5-4H3zm13 0 5 6m0-6-5 6" />
+      </symbol>
+      <symbol
+        id="i-expand"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+      </symbol>
+      <symbol
+        id="i-clock"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol
+        id="i-chev"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol
+        id="i-x"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol
+        id="i-github"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.7-3.93-1.38-3.93-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.71.08-.71 1.17.08 1.8 1.2 1.8 1.2 1.04 1.8 2.74 1.28 3.4.98.1-.76.41-1.28.74-1.57-2.58-.3-5.3-1.29-5.3-5.76 0-1.27.46-2.31 1.2-3.12-.11-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11 11 0 0 1 5.83 0c2.23-1.51 3.2-1.19 3.2-1.19.65 1.6.25 2.78.13 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.48-2.72 5.46-5.31 5.75.42.36.79 1.06.79 2.15v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path
+          fill="#ffc293"
+          d="M10 1h4v5h2v2h2v2h5v4h-5v2h-2v2h-2v5h-4v-5H8v-2H6v-2H1v-4h5V8h2V6h2z"
+        />
+      </symbol>
+      <symbol
+        id="i-code"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-3 16" />
+      </symbol>
+      <symbol
+        id="i-search"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="10" cy="10" r="6" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol
+        id="i-refresh"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 10a8 8 0 1 0-1 7m1-13v6h-6" />
+      </symbol>
+      <symbol
+        id="i-menu"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 7h18M3 12h18M3 17h18" />
+      </symbol>
+      <symbol
+        id="i-play"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#home" aria-label="Bhomic.dev home"
+          ><svg class="icon" aria-hidden="true"><use href="#i-game" /></svg
+          ><span>Bhomic<span class="brand-tail">.dev</span></span></a
+        >
+        <nav id="main-nav" aria-label="Main navigation">
+          <a class="active" aria-current="location" href="#home">Home</a
+          ><a href="#projects">Projects</a><a href="#arcade">Arcade</a><a href="#about">About</a>
+        </nav>
+        <div class="head-tools">
+          <div class="palette" role="group" aria-label="Choose a color palette">
+            <button
+              data-color="lemon"
+              aria-label="Sunshine yellow"
+              aria-pressed="true"
+              title="Sunshine yellow"
+            ></button>
+            <button
+              data-color="mint"
+              aria-label="Seafoam green"
+              aria-pressed="false"
+              title="Seafoam green"
+            ></button>
+            <button
+              data-color="pink"
+              aria-label="Bubblegum pink"
+              aria-pressed="false"
+              title="Bubblegum pink"
+            ></button>
+            <button
+              data-color="blue"
+              aria-label="Sky blue"
+              aria-pressed="false"
+              title="Sky blue"
+            ></button>
+          </div>
+          <button class="sound" id="sound" aria-label="Enable ambient sound" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-mute" /></svg
+            ><span>Sound off</span></button
+          ><a
+            class="resume"
+            aria-label="Résumé"
+            href="Sakkuru-Bhomic-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg><span>Résumé</span></a
+          ><button
+            class="mobile-menu"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            aria-label="Open navigation"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="world" aria-label="Bhomic’s world">
+        <div class="wrap land">
+          <div class="intro">
+            <p class="available"><span></span> Open to internships</p>
+            <h1>Hi, I’m <em>Bhomic.</em></h1>
+            <p class="lead">
+              Full-stack developer &amp; CS student at VIIT, Vizag.<br class="desk" />
+              I build campus tools, chase hackathons and play chess.
+            </p>
+            <div class="hero-actions">
+              <a class="button main-btn" href="#projects"
+                >Explore projects <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg
+              ></a>
+              <a class="button alt-btn" href="#arcade"
+                ><svg class="icon" aria-hidden="true"><use href="#i-game" /></svg> Visit arcade</a
+              >
+            </div>
+            <div class="hud">
+              <button
+                class="place"
+                id="expand"
+                title="See the Vizag coast"
+                aria-label="View the Visakhapatnam sunset"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg> Visakhapatnam, IN
+              </button>
+              <span class="hud-sep"></span>
+              <time id="clock">IST</time>
+            </div>
+          </div>
+          <button
+            id="studio"
+            aria-label="Wake up the pixel cat and change the computer’s expression"
+            title="Say hello!"
+          >
+            <canvas width="204" height="144" aria-hidden="true" id="desk-art"></canvas>
+            <span id="reaction" class="sr-only" aria-live="polite"></span>
+          </button>
+        </div>
+      </section>
+      <div class="wrap">
+        <section id="projects" class="block projects">
+          <div class="section-head">
+            <h2>
+              <svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg>Project inventory
+            </h2>
+            <button class="text-button" id="repo-open">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg
+              ><span><span class="wide">Browse </span>GitHub</span
+              ><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </button>
+          </div>
+          <div class="project-filters" aria-label="Filter projects">
+            <button data-filter="all" aria-pressed="true">All projects</button
+            ><button data-filter="Campus" aria-pressed="false">Campus</button
+            ><button data-filter="Hackathon" aria-pressed="false">Hackathon</button>
+          </div>
+          <div class="cards">
+            <article class="project-card" data-category="Hackathon">
+              <button class="project-open" data-project="rescue" aria-label="Explore Risk2Rescue">
+                <span class="art"
+                  ><img
+                    src="assets/rescue.webp"
+                    alt="A radio tower over a stormy coastline" /></span
+                ><span class="card-info"
+                  ><span class="card-title"
+                    >Risk2Rescue<span class="launch"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#i-arrow" /></svg></span></span
+                  ><span class="card-description"
+                    >A shared hazard map for residents and disaster response teams.</span
+                  ><span class="tag-row"
+                    ><span>Node.js</span><span>FastAPI</span><span>Docker</span></span
+                  ></span
+                >
+              </button>
+            </article>
+            <article class="project-card" data-category="Campus">
+              <button
+                class="project-open"
+                data-project="calendar"
+                aria-label="Explore Attendance Tracker"
+              >
+                <span class="art"
+                  ><img
+                    src="assets/calendar.webp"
+                    alt="A checked desk calendar beside a plant and a coffee mug" /></span
+                ><span class="card-info"
+                  ><span class="card-title"
+                    >Attendance Tracker<span class="launch"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#i-arrow" /></svg></span></span
+                  ><span class="card-description"
+                    >See how attending or skipping a class would change your percentage.</span
+                  ><span class="tag-row"
+                    ><span>JavaScript</span><span>Node.js</span><span>Vercel</span></span
+                  ></span
+                >
+              </button>
+            </article>
+            <article class="project-card" data-category="Campus">
+              <button class="project-open" data-project="campus" aria-label="Explore IAN">
+                <span class="art"
+                  ><img src="assets/campus.webp" alt="An illustrated campus at sunset" /></span
+                ><span class="card-info"
+                  ><span class="card-title"
+                    >IAN<span class="launch"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#i-arrow" /></svg></span></span
+                  ><span class="card-description"
+                    >One place for campus requests, faculty approvals and on-duty leave.</span
+                  ><span class="tag-row"
+                    ><span>React</span><span>TypeScript</span><span>Vite</span></span
+                  ></span
+                >
+              </button>
+            </article>
+          </div>
+          <p class="sr-only" id="filter-result" aria-live="polite"></p>
+        </section>
+        <section id="arcade" class="block">
+          <div class="section-head">
+            <h2>
+              <svg class="icon" aria-hidden="true"><use href="#i-game" /></svg>Side quest arcade
+            </h2>
+          </div>
+          <div class="quests">
+            <a class="run-card" href="arcade/"
+              ><div>
+                <span class="eyebrow">Endless runner</span>
+                <h3>Coast Run</h3>
+                <p>Jump the obstacles along the Vizag seafront.</p>
+                <span class="play-link"
+                  ><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>Play Coast
+                  Run</span
+                >
+              </div></a
+            >
+            <div class="mini-quests">
+              <button data-quest="chess">
+                <span class="quest-icon chess-icon" aria-hidden="true">♞</span
+                ><span><b>Mate in one</b><small>A quick board from my chess corner.</small></span
+                ><svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg></button
+              ><button data-quest="sql">
+                <span class="quest-icon sql-icon" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg></span
+                ><span><b>SQL quick play</b><small>One query, three possible answers.</small></span
+                ><svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="about" class="block">
+          <div class="section-head">
+            <h2><img class="section-avatar" src="assets/avatar.svg" alt="" />Behind the pixels</h2>
+          </div>
+          <div class="about-grid">
+            <div class="bio-panel panel">
+              <p class="eyebrow">Mumbai → Visakhapatnam</p>
+              <h3>Sakkuru Bhomic</h3>
+              <p>
+                I study computer science at Vignan’s Institute of Information Technology. Back at KV
+                Bhandup, I built a
+                <a
+                  class="inline"
+                  href="https://github.com/SakkuruBhomic/Suggestion_portal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >suggestion portal</a
+                >
+                so students could speak up anonymously. At VIIT, my projects often start with
+                something that slows us down between classes.
+              </p>
+              <p>
+                I won my KVS cluster chess tournament and qualified for nationals through the
+                regional round. These days I play rapid chess and follow Formula 1.
+              </p>
+              <a
+                class="text-button"
+                href="Sakkuru-Bhomic-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read my résumé <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+              ></a>
+            </div>
+            <div class="links-panel panel">
+              <h3>Find me online</h3>
+              <a href="https://github.com/SakkuruBhomic" target="_blank" rel="noopener noreferrer"
+                ><span class="site-icon site-0"
+                  ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></span
+                ><span><b>GitHub</b><small>@SakkuruBhomic</small></span
+                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a
+              ><a
+                href="https://www.hackerrank.com/profile/sbhomic11208"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span class="site-icon site-1">HR</span
+                ><span><b>HackerRank</b><small>@sbhomic11208</small></span
+                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a
+              ><a
+                href="https://www.linkedin.com/in/sakkuru-bhomic-139738374/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span class="site-icon site-2">in</span
+                ><span><b>LinkedIn</b><small>Sakkuru Bhomic</small></span
+                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a
+              ><a
+                href="https://www.google.com/search?q=%22Sakkuru+Bhomic%22+OR+%22Bhomic+Sakkuru%22"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span class="site-icon site-3">G</span
+                ><span><b>Google</b><small>Search my name</small></span
+                ><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="records">
+            <h3>Highlights</h3>
+            <div class="records-grid">
+              <article>
+                <span class="eyebrow">School recognition</span>
+                <h4>INSPIRE–MANAK</h4>
+                <p>KV Bhandup’s 2025–26 selection announcement.</p>
+                <a
+                  href="https://bhandup.kvs.ac.in/en/testimonial/bhomic-sakkuru/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >School feature
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                ></a>
+              </article>
+              <article>
+                <span class="eyebrow">Hackathon</span>
+                <h4>Smart India Hackathon</h4>
+                <p>Team Spark took 12th in VIIT’s internal selection with Risk2Rescue.</p>
+                <a
+                  href="https://www.linkedin.com/in/sakkuru-bhomic-139738374/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn profile
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                ></a>
+              </article>
+              <article>
+                <span class="eyebrow">HackerRank</span>
+                <h4>Python & SQL</h4>
+                <p>
+                  Certified in Python (Basic) and SQL (Basic). I also earned three stars each in
+                  Python and C.
+                </p>
+                <a
+                  href="https://www.hackerrank.com/certificates/b14858d4fa7f"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Python certificate
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a
+                ><a
+                  href="https://www.hackerrank.com/certificates/9cb828fe78dd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SQL certificate
+                  <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
+                ></a>
+              </article>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div>
+              <h3>Have a project in mind?</h3>
+              <p>
+                I’m open to software internships and looking for teammates for my next hackathon.
+              </p>
+            </div>
+            <a
+              class="button main-btn"
+              href="https://www.linkedin.com/in/sakkuru-bhomic-139738374/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Connect on LinkedIn ↗</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#home"
+          ><svg class="icon" aria-hidden="true"><use href="#i-game" /></svg> Bhomic<span
+            class="brand-tail"
+            >.dev</span
+          ></a
+        ><span>© 2026 Sakkuru Bhomic</span><a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog id="project-dialog" aria-labelledby="detail-name">
+      <div class="drawer-tools">
+        <button id="prev" aria-label="Previous project">
+          <svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg>
+        </button>
+        <button id="next" aria-label="Next project">
+          <svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg>
+        </button>
+        <span id="position"></span>
+        <button class="dialog-x" aria-label="Close project">
+          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="drawer-content">
+        <img class="detail-art" id="detail-image" alt="" />
+        <div class="dialog-body">
+          <p class="eyebrow" id="detail-role"></p>
+          <h2 id="detail-name" aria-live="polite"></h2>
+          <div id="detail-copy"></div>
+          <div id="planner" class="mini-panel" hidden>
+            <h3>Try a day at VIIT</h3>
+            <p>
+              Start with 60 of 80 classes attended. Toggle the eight periods below to see where
+              you’d finish the day.
+            </p>
+            <div class="periods"></div>
+            <output class="plan-result"></output>
+          </div>
+          <div id="detail-links" class="dialog-actions"></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="repo-dialog" aria-labelledby="repo-title">
+      <button class="dialog-x" aria-label="Close GitHub explorer">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+      <div class="dialog-body">
+        <p class="eyebrow">@SakkuruBhomic</p>
+        <h2 id="repo-title">GitHub explorer</h2>
+        <div id="contributions"></div>
+        <div class="repo-tools">
+          <label class="repo-search"
+            ><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg
+            ><input
+              id="repo-query"
+              type="search"
+              placeholder="Find a repository"
+              aria-label="Find a repository" /></label
+          ><button class="small-button" id="repo-refresh">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg> Refresh
+          </button>
+        </div>
+        <p id="repo-status" class="minor" role="status"></p>
+        <div class="repo-list" id="repo-list"></div>
+      </div>
+    </dialog>
+    <dialog id="quest-dialog" aria-labelledby="quest-title">
+      <button class="dialog-x" aria-label="Close side quest">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+      <div class="dialog-body">
+        <p class="eyebrow">Side quest arcade</p>
+        <h2 id="quest-title"></h2>
+        <div id="quest-game"></div>
+      </div>
+    </dialog>
+    <dialog id="land-dialog" aria-labelledby="art-title">
+      <button class="dialog-x" aria-label="Close landscape">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></button
+      ><img
+        id="full-image"
+        src="assets/vizag-sunset.webp"
+        alt="Pixel-art lighthouse overlooking Visakhapatnam at sunset"
+      />
+      <div class="land-caption">
+        <h2 id="art-title">Visakhapatnam at sunset</h2>
+        <a class="text-button" href="arcade/">Play Coast Run ↗</a>
+      </div>
+    </dialog>
+  </body>
+</html>

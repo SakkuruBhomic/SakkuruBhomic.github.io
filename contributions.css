@@ -1,0 +1,148 @@
+#contributions {
+  min-width: 0;
+}
+
+.ghcal {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: clamp(.85rem, 2.5vw, 1.2rem);
+  color: #241f2d;
+  background: #eefbf4;
+  border: 1px solid #241f2d;
+  border-radius: .65rem;
+  font-family: inherit;
+}
+
+.ghcal-head, .ghcal-foot, .ghcal-legend {
+  display: flex;
+  align-items: center;
+}
+
+.ghcal-head, .ghcal-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+}
+
+#contributions .ghcal-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #241f2d;
+}
+
+.ghcal-total, .ghcal-selected {
+  color: #125638;
+  font-weight: 650;
+}
+
+.ghcal-total, .ghcal-foot {
+  font-size: .82rem;
+}
+
+#contributions .ghcal-period, #contributions .ghcal-help {
+  color: #3a4455;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+#contributions .ghcal-period {
+  margin: .25rem 0 .75rem;
+}
+
+.ghcal-scroll {
+  overflow-x: auto;
+  padding: 2px 2px .25rem;
+  scrollbar-width: thin;
+}
+
+.ghcal-grid {
+  display: grid;
+  grid-template-columns: 1.55rem repeat(var(--ghcal-weeks), minmax(8px, 17px));
+  gap: 3px;
+  align-items: center;
+  width: 100%;
+}
+
+.ghcal-month, .ghcal-weekday {
+  color: #3a4455;
+  font-size: .64rem;
+  line-height: 1.35;
+  user-select: none;
+}
+
+.ghcal-month {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 2px;
+}
+
+#contributions .ghcal-day {
+  display: block;
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  background: var(--ghcal-color);
+  cursor: pointer;
+  transform: none;
+}
+
+#contributions .ghcal-active, #contributions .ghcal-day:hover {
+  outline: 1px solid #110e14;
+  outline-offset: 1px;
+}
+
+#contributions .ghcal-day:focus-visible {
+  outline: 2px solid #110e14;
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.ghcal-level-0 { --ghcal-color: #cce1d9; }
+.ghcal-level-1 { --ghcal-color: #70ddad; }
+.ghcal-level-2 { --ghcal-color: #32b885; }
+.ghcal-level-3 { --ghcal-color: #06835f; }
+.ghcal-level-4 { --ghcal-color: #134e3a; }
+
+.ghcal-foot {
+  margin-top: .45rem;
+}
+
+.ghcal-legend {
+  gap: 3px;
+  color: #3a4455;
+  font-size: .65rem;
+}
+
+.ghcal-legend i {
+  width: .6rem;
+  height: .6rem;
+  border-radius: 1px;
+  background: var(--ghcal-color);
+}
+
+#contributions .ghcal-help {
+  margin: .4rem 0 0;
+}
+
+.ghcal-link {
+  color: #125638;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+@media (max-width: 480px) {
+  .ghcal-grid { gap: 2px; }
+}

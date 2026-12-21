@@ -1,0 +1,16 @@
+:root {
+  --sun: #ffdb57;
+  --accent: #ff806f;
+}
+:root[data-theme='mint'] {
+  --sun: #77e6c4;
+  --accent: #ffac87;
+}
+:root[data-theme='pink'] {
+  --sun: #ffaccf;
+  --accent: #b9a0ff;
+}
+:root[data-theme='blue'] {
+  --sun: #83d6ff;
+  --accent: #ff9778;
+}

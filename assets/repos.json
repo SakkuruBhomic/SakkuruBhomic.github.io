@@ -1,0 +1,157 @@
+{
+  "repos": [
+    {
+      "name": "desktop-keybind-recorder",
+      "description": "Windows Desktop Keybind Recorder with support for QWERTY A-Z, 0-9, and special characters",
+      "language": "C#",
+      "url": "https://github.com/SakkuruBhomic/desktop-keybind-recorder",
+      "updated": "2026-12-05T06:21:54Z",
+      "stars": 0
+    },
+    {
+      "name": "attendance-tracker",
+      "description": "Vignan IT Attendance Tracker — roll-number lookup, 8-period live daily tracking, and what-if planner",
+      "language": "HTML",
+      "url": "https://github.com/SakkuruBhomic/attendance-tracker",
+      "updated": "2026-12-02T15:53:20Z",
+      "stars": 0
+    },
+    {
+      "name": "vignan-attendance-tracker",
+      "description": "Product-grade attendance tracker and what-if class simulator for Vignan IT students",
+      "language": "HTML",
+      "url": "https://github.com/SakkuruBhomic/vignan-attendance-tracker",
+      "updated": "2026-11-21T15:20:02Z",
+      "stars": 0
+    },
+    {
+      "name": "last-words",
+      "description": "LAST WORDS: NASA Space Apps Challenge 2026 - Storytelling about NASA's discarded equipment on the Moon, Mars, and Deep Space",
+      "language": "TypeScript",
+      "url": "https://github.com/SakkuruBhomic/last-words",
+      "updated": "2026-11-13T21:00:22Z",
+      "stars": 0
+    },
+    {
+      "name": "ludo-king-clone",
+      "description": "Archived experiment: Android Jetpack Compose replica of Ludo King (failed attempt - could not mimic exact official assets)",
+      "language": "Kotlin",
+      "url": "https://github.com/SakkuruBhomic/ludo-king-clone",
+      "updated": "2026-11-13T16:47:45Z",
+      "stars": 0
+    },
+    {
+      "name": "cse-student-portal",
+      "description": "CSE (Sections 6, 7, 8) Student Academic Details Portal - Google Apps Script Web App",
+      "language": "HTML",
+      "url": "https://github.com/SakkuruBhomic/cse-student-portal",
+      "updated": "2026-10-30T14:55:31Z",
+      "stars": 0
+    },
+    {
+      "name": "hackerrank-orchestrate-october26",
+      "description": null,
+      "language": "Python",
+      "url": "https://github.com/SakkuruBhomic/hackerrank-orchestrate-october26",
+      "updated": "2026-10-25T09:33:12Z",
+      "stars": 0
+    },
+    {
+      "name": "Risk2Rescue",
+      "description": null,
+      "language": "JavaScript",
+      "url": "https://github.com/SakkuruBhomic/Risk2Rescue",
+      "updated": "2026-09-17T17:06:54Z",
+      "stars": 0
+    },
+    {
+      "name": "Final-SiH",
+      "description": null,
+      "language": "JavaScript",
+      "url": "https://github.com/SakkuruBhomic/Final-SiH",
+      "updated": "2026-09-11T06:11:30Z",
+      "stars": 0
+    },
+    {
+      "name": "SIH-FINAL-PROJECT",
+      "description": null,
+      "language": null,
+      "url": "https://github.com/SakkuruBhomic/SIH-FINAL-PROJECT",
+      "updated": "2026-09-11T05:27:41Z",
+      "stars": 0
+    },
+    {
+      "name": "geoshield-ai",
+      "description": null,
+      "language": "JavaScript",
+      "url": "https://github.com/SakkuruBhomic/geoshield-ai",
+      "updated": "2026-09-05T03:43:38Z",
+      "stars": 0
+    },
+    {
+      "name": "globalmaps",
+      "description": null,
+      "language": "JavaScript",
+      "url": "https://github.com/SakkuruBhomic/globalmaps",
+      "updated": "2026-09-05T03:37:30Z",
+      "stars": 0
+    },
+    {
+      "name": "Red-Zone",
+      "description": null,
+      "language": "TypeScript",
+      "url": "https://github.com/SakkuruBhomic/Red-Zone",
+      "updated": "2026-09-05T03:02:42Z",
+      "stars": 0
+    },
+    {
+      "name": "Rakshak-AI",
+      "description": null,
+      "language": "JavaScript",
+      "url": "https://github.com/SakkuruBhomic/Rakshak-AI",
+      "updated": "2026-09-04T17:43:39Z",
+      "stars": 0
+    },
+    {
+      "name": "IAN-Institutional-Academic-Network-",
+      "description": null,
+      "language": "TypeScript",
+      "url": "https://github.com/SakkuruBhomic/IAN-Institutional-Academic-Network-",
+      "updated": "2026-09-04T14:22:17Z",
+      "stars": 3
+    },
+    {
+      "name": "ytmusic_playlist_copier",
+      "description": null,
+      "language": "Python",
+      "url": "https://github.com/SakkuruBhomic/ytmusic_playlist_copier",
+      "updated": "2026-09-04T14:22:15Z",
+      "stars": 3
+    },
+    {
+      "name": "Suggestion_portal",
+      "description": null,
+      "language": "PHP",
+      "url": "https://github.com/SakkuruBhomic/Suggestion_portal",
+      "updated": "2026-09-04T14:22:14Z",
+      "stars": 3
+    },
+    {
+      "name": "SakkuruBhomic.github.io",
+      "description": null,
+      "language": null,
+      "url": "https://github.com/SakkuruBhomic/SakkuruBhomic.github.io",
+      "updated": "2026-09-04T14:22:12Z",
+      "stars": 3
+    },
+    {
+      "name": "IAN-Institutional-Academic-Network--1",
+      "description": null,
+      "language": null,
+      "url": "https://github.com/SakkuruBhomic/IAN-Institutional-Academic-Network--1",
+      "updated": "2026-09-01T18:45:31Z",
+      "stars": 0
+    }
+  ],
+  "asOf": "2026-12-12"
+}
