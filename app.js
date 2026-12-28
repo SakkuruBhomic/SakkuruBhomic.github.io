@@ -118,10 +118,55 @@ for (const dialog of all('dialog')) {
   });
 }
 
+// The post cards work as direct links even without JavaScript. The photo viewer
+// keeps locally hosted copies so readers don't need to sign in to see the album.
+function setupPhotoViewer() {
+  const viewer = $('#photo-dialog');
+  const previous = $('#photo-previous');
+  const next = $('#photo-next');
+  const photo = $('#photo-view');
+  let album = [];
+  let position = 0;
+  function show(index) {
+    position = (index + album.length) % album.length;
+    const frame = album[position];
+    photo.src = frame.src;
+    photo.alt = frame.alt;
+    const count = album.length > 1 ? (position + 1) + ' / ' + album.length + ' · ' : '';
+    $('#photo-label').textContent = count + frame.alt;
+  }
+  for (const trigger of all('.print')) {
+    trigger.onclick = () => {
+      const article = trigger.closest('article');
+      album = [trigger.querySelector('img')];
+      if (article.classList.contains('event-post')) {
+        album.push(
+          {src: 'assets/devfest-arena.jpg', alt: 'The entrance to VMRDA Children’s Arena'},
+          {src: 'assets/devfest-stage.jpg', alt: 'A session on the DevFest Vizag stage'},
+        );
+      }
+      previous.hidden = next.hidden = album.length === 1;
+      $('#photo-heading').textContent = article.querySelector('h3').textContent;
+      $('#photo-post').href = article.querySelector('.post-link').href;
+      show(0);
+      viewer.showModal();
+    };
+  }
+  previous.onclick = () => show(position - 1);
+  next.onclick = () => show(position + 1);
+  viewer.addEventListener('keydown', (event) => {
+    if (album.length === 1 || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'ArrowRight') show(position + 1);
+    if (event.key === 'ArrowLeft') show(position - 1);
+  });
+}
+setupPhotoViewer();
+
 const projects = {
   rescue: {
     name: 'Risk2Rescue',
     role: 'Team lead · Smart India Hackathon 2026',
+    post: '7512883526619348993',
     repo: 'Final-SiH',
     story: [
       'A resident wants to see hazards nearby. A field team needs to find a way through them. I led our team in building a prototype that gives each group its own view of the same map.',
@@ -132,6 +177,7 @@ const projects = {
   calendar: {
     name: 'Attendance Tracker',
     role: 'Developer · VIIT, NSRIT & DIET',
+    post: '7533759761641730049',
     demo: 'https://attendancetracker-rosy-three.vercel.app/',
     story: [
       'I started with a question between classes. If I attend the rest of today, where does that leave my percentage? The planner separates unmarked periods from absences and adjusts to six, seven or eight periods a day.',
@@ -140,6 +186,7 @@ const projects = {
   campus: {
     name: 'IAN',
     role: 'Team lead · VIIT AI-Powered Project Expo',
+    post: '7513564142620917760',
     repo: 'IAN-Institutional-Academic-Network-',
     demo: 'https://ian-institutional-academic-network.vercel.app/',
     story: [
@@ -149,7 +196,8 @@ const projects = {
   },
   space: {
     name: 'LAST WORDS',
-    role: 'NASA Space Apps Challenge · 2026',
+    role: 'Solo developer · NASA Space Apps Challenge 2026',
+    post: '7528621463566827520',
     repo: 'last-words',
     demo: 'https://last-words1.vercel.app/',
     story: [
@@ -226,6 +274,10 @@ function showProject(id, direction = 1) {
   links.replaceChildren();
   if (project.demo) links.append(externalLink('Launch project ↗', project.demo, 'button main-btn'));
   if (project.repo) links.append(externalLink('View on GitHub ↗', github + project.repo, 'button alt-btn'));
+  if (project.post) {
+    const url = 'https://www.linkedin.com/feed/update/urn:li:activity:' + project.post + '/';
+    links.append(externalLink('Read my LinkedIn post ↗', url, 'text-button project-post'));
+  }
   $('#position').textContent = visibleProjects.indexOf(id) + 1 + ' / ' + visibleProjects.length;
   $('#prev').hidden = $('#next').hidden = visibleProjects.length === 1;
   if (drawer.open) reveal($('.drawer-content'), 'translateX(' + direction * 18 + 'px)', 250);

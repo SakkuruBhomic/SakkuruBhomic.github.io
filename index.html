@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#fff9e9" />
     <meta
       name="description"
-      content="Explore Sakkuru Bhomic’s pixel-art portfolio from Visakhapatnam. Try the attendance planner, play Coast Run and browse his projects."
+      content="Explore Sakkuru Bhomic’s projects at VIIT, his NASA Space Apps entry, HackerRank bronze and photos from DevFest Vizag. Try his pixel-art arcade."
     />
     <title>Sakkuru Bhomic · Full-stack developer in Vizag</title>
     <link rel="canonical" href="https://sakkurubhomic.github.io/" />
     <meta property="og:title" content="Sakkuru Bhomic · Developer &amp; CS student" />
-    <meta property="og:description" content="Six projects, a pixel-art desk and a little arcade on the Vizag coast." />
+    <meta property="og:description" content="Campus tools, NASA Space Apps, stories from DevFest Vizag and a little pixel-art arcade." />
     <meta property="og:image" content="https://sakkurubhomic.github.io/assets/vizag-sunset.webp" />
     <meta property="og:url" content="https://sakkurubhomic.github.io/" />
     <link rel="icon" href="assets/avatar.svg" />
@@ -19,10 +19,10 @@
     <script defer src="desk.js"></script>
     <link rel="stylesheet" href="theme.css" />
     <script defer src="theme.js"></script>
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <link rel="stylesheet" href="contributions.css" />
     <script defer src="gallery.js?v=2"></script>
-    <script defer src="app.js?v=2"></script>
+    <script defer src="app.js?v=3"></script>
     <script defer src="audio.js"></script>
     <script defer src="contributions.js"></script>
   </head>
@@ -34,6 +34,18 @@
         <path fill="#d0bbff" d="M7 5h14v2H7zM5 7h2v3H5z" />
         <path fill="#211c27" d="M7 8h2v2h2v2H9v2H7v-2H5v-2h2zM19 8h3v3h-3zm-4 4h3v3h-3z" />
         <path fill="#fff6dc" d="M19 8h2v2h-2zm-4 4h2v2h-2z" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 26 22">
+        <path fill="#211c27" d="M0 6h2V3h6V1h10v2h6v2h2v15h-2v2H2v-2H0z"/>
+        <path fill="#a6ddff" d="M2 7h8V3h6v2h6v2h2v12h-2v1H4v-1H2z"/>
+        <path fill="#6483dc" d="M2 11h22v6H2z"/>
+        <path fill="#211c27" d="M9 6h8v2h2v9h-2v2H9v-2H7V8h2zM20 7h3v2h-3z"/>
+        <path fill="#fff9ec" d="M11 8h4v2h2v5h-2v2h-4v-2H9v-5h2zM3 5h4v2H3z"/>
+        <path fill="#574195" d="M11 10h4v5h-4z"/><path fill="white" d="M11 10h2v2h-2z"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 18 18">
+        <path fill="#211c27" d="M8 0h2v4h2v2h2v2h4v2h-4v2h-2v2h-2v4H8v-4H6v-2H4v-2H0V8h4V6h2V4h2z"/>
+        <path fill="#ffcf43" d="M8 5h2v2h1v1h2v2h-2v1h-1v2H8v-2H7v-1H5V8h2V7h1z"/>
       </symbol>
       <symbol id="i-folder" viewBox="0 0 24 24">
         <path fill="#231e25" d="M1 3h10v2h2v1h9v3h2v5h-1v5h-1v2H0V4h1z" />
@@ -165,12 +177,6 @@
           d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.7-3.93-1.38-3.93-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.71.08-.71 1.17.08 1.8 1.2 1.8 1.2 1.04 1.8 2.74 1.28 3.4.98.1-.76.41-1.28.74-1.57-2.58-.3-5.3-1.29-5.3-5.76 0-1.27.46-2.31 1.2-3.12-.11-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11 11 0 0 1 5.83 0c2.23-1.51 3.2-1.19 3.2-1.19.65 1.6.25 2.78.13 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.48-2.72 5.46-5.31 5.75.42.36.79 1.06.79 2.15v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
         />
       </symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24">
-        <path
-          fill="#ffc293"
-          d="M10 1h4v5h2v2h2v2h5v4h-5v2h-2v2h-2v5h-4v-5H8v-2H6v-2H1v-4h5V8h2V6h2z"
-        />
-      </symbol>
       <symbol
         id="i-code"
         viewBox="0 0 24 24"
@@ -237,7 +243,7 @@
         >
         <nav id="main-nav" aria-label="Main navigation">
           <a class="active" aria-current="location" href="#home">Home</a
-          ><a href="#projects">Projects</a><a href="#arcade">Arcade</a><a href="#about">About</a>
+          ><a href="#projects">Projects</a><a href="#linkedin">Posts</a><a href="#arcade">Arcade</a><a href="#about">About</a>
         </nav>
         <div class="head-tools">
           <div class="palette" role="group" aria-label="Choose a color palette">
@@ -301,9 +307,9 @@
               <a class="button main-btn" href="#projects"
                 >Explore projects <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg
               ></a>
-              <a class="button alt-btn" href="#arcade"
-                ><svg class="icon" aria-hidden="true"><use href="#i-game" /></svg> Visit arcade</a
-              >
+              <a class="button alt-btn network-link" href="https://www.linkedin.com/in/sakkuru-bhomic-139738374/" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">in</span>LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
             </div>
             <div class="hud">
               <button
@@ -446,6 +452,55 @@
           </div>
           <p class="sr-only" id="filter-result" aria-live="polite"></p>
         </section>
+        <section id="linkedin" class="block" aria-labelledby="posts-title">
+          <div class="section-head">
+            <h2 id="posts-title"><svg class="icon" aria-hidden="true"><use href="#i-camera" /></svg>From LinkedIn</h2>
+            <a class="text-button" href="https://www.linkedin.com/in/sakkuru-bhomic-139738374/recent-activity/all/" target="_blank" rel="noopener noreferrer">
+              All posts <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+            </a>
+          </div>
+          <div class="post-board">
+            <article class="post event-post">
+              <button type="button" class="print" aria-label="Open three DevFest photos" aria-haspopup="dialog">
+                <img src="assets/devfest-vizag.jpg" alt="Bhomic in the DevFest Vizag photo frame" width="480" height="640" loading="lazy" />
+                <span class="print-tag"><svg class="icon" aria-hidden="true"><use href="#i-expand" /></svg> 3 photos</span>
+                <svg class="spark" aria-hidden="true"><use href="#i-spark" /></svg>
+                <svg class="spark" aria-hidden="true"><use href="#i-spark" /></svg>
+              </button>
+              <div>
+                <p class="eyebrow"><time datetime="2026-12-26">26 Dec 2026</time> · GDG Vizag</p>
+                <h3>DevFest Vizag</h3>
+                <p>Three friends and I spent the day at Children’s Arena for Google DevFest. We sat in on AI sessions and met developers from around Vizag.</p>
+                <p>My favourite part was getting to talk shop with people already doing the work I’m learning about in college. The Google swag was a bonus.</p>
+                <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7543161383346126848/" target="_blank" rel="noopener noreferrer">All 10 photos on LinkedIn ↗</a>
+              </div>
+            </article>
+            <article class="post bronze-post">
+              <button type="button" class="print" aria-label="View HackerRank certificate" aria-haspopup="dialog">
+                <img src="assets/orchestrate-dec-2026.jpg" alt="HackerRank Orchestrate certificate showing rank 379 out of 4,459" width="480" height="326" loading="lazy" />
+                <span class="print-tag"><svg class="icon" aria-hidden="true"><use href="#i-expand" /></svg></span>
+              </button>
+              <div>
+                <p class="eyebrow">Dec 2026 · Orchestrate</p>
+                <h3>HackerRank bronze</h3>
+                <p>I spent eight hours building an AI agent to allocate ad budgets. I finished <strong>379th out of 4,459</strong> on my second attempt.</p>
+                <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7538632477003681794/" target="_blank" rel="noopener noreferrer">How I approached it ↗</a>
+              </div>
+            </article>
+            <article class="post nasa-post">
+              <button type="button" class="print" aria-label="View NASA Space Apps certificate" aria-haspopup="dialog">
+                <img src="assets/space-apps-2026.jpg" alt="NASA Space Apps Galactic Problem Solver participation certificate for Sakkuru Bhomic" width="480" height="370" loading="lazy" />
+                <span class="print-tag"><svg class="icon" aria-hidden="true"><use href="#i-expand" /></svg></span>
+              </button>
+              <div>
+                <p class="eyebrow">Nov 2026 · Solo project</p>
+                <h3>NASA Space Apps</h3>
+                <p>What happens after a spacecraft falls silent? I told eight of those stories in <strong>LAST WORDS</strong> and cleared two rounds.</p>
+                <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7528621463566827520/" target="_blank" rel="noopener noreferrer">Behind the project ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
         <section id="arcade" class="block">
           <div class="section-head">
             <h2>
@@ -487,7 +542,7 @@
               <p class="eyebrow">Mumbai → Visakhapatnam</p>
               <h3>Sakkuru Bhomic</h3>
               <p>
-                I study computer science at Vignan’s Institute of Information Technology. Back at KV
+                I’m a first-year computer science student at Vignan’s Institute of Information Technology. Back at KV
                 Bhandup, I built a
                 <a
                   class="inline"
@@ -496,8 +551,11 @@
                   rel="noopener noreferrer"
                   >suggestion portal</a
                 >
-                so students could speak up anonymously. At VIIT, my projects often start with
-                something that slows us down between classes.
+                so students could speak up anonymously. At VIIT, I built a planner to see how one day of classes changes my attendance.
+              </p>
+              <p>
+                I work on web apps, automation and games. I even turned the Vizag seafront into an
+                endless runner called <a class="inline" href="#arcade">Coast Run</a>.
               </p>
               <p>
                 I won my KVS cluster chess tournament and qualified for nationals through the
@@ -543,13 +601,13 @@
             </div>
           </div>
           <div class="records">
-            <h3>Highlights</h3>
+            <h3>More milestones</h3>
             <div class="records-grid">
               <article class="medal">
-                <span class="eyebrow">December 2026</span>
-                <h4>HackerRank Bronze</h4>
-                <p>Eight hours of building earned me bronze in my second HackerRank Orchestrate.</p>
-                <a href="https://www.hackerrank.com/profile/sbhomic11208" target="_blank" rel="noopener noreferrer">HackerRank profile
+                <span class="eyebrow">Campus challenge</span>
+                <h4>Top Fest Stall Creator</h4>
+                <p>I used Gemini and Nano Banana to design a stall for a Google Student Ambassador challenge at Vignan.</p>
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7517575738271797248/" target="_blank" rel="noopener noreferrer">See the recognition
                   <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a>
               </article>
               <article>
@@ -569,20 +627,20 @@
                 <h4>Smart India Hackathon</h4>
                 <p>I led Risk2Rescue through three rounds. We placed 12th in VIIT’s internal selection.</p>
                 <a
-                  href="https://www.linkedin.com/in/sakkuru-bhomic-139738374/"
+                  href="https://www.linkedin.com/feed/update/urn:li:activity:7512883526619348993/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >LinkedIn profile
+                  >Mentorship update
                   <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg
                 ></a>
               </article>
               <article>
-                <span class="eyebrow">HackerRank</span>
-                <h4>Python & SQL</h4>
+                <span class="eyebrow">HackerRank &amp; DataCamp</span>
+                <h4>Python, SQL &amp; Git</h4>
                 <p>
-                  Certified in Python (Basic) and SQL (Basic). I also earned three stars each in
-                  Python and C.
+                  I earned HackerRank’s basic Python and SQL certificates and completed DataCamp’s nine-hour GitHub Foundations track.
                 </p>
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7510388454451748865/" target="_blank" rel="noopener noreferrer">GitHub Foundations course ↗</a>
                 <a
                   href="https://www.hackerrank.com/certificates/b14858d4fa7f"
                   target="_blank"
@@ -627,6 +685,19 @@
         ><span>© 2026 Sakkuru Bhomic</span><a href="#home">Back to top ↑</a>
       </div>
     </footer>
+    <dialog id="photo-dialog" aria-labelledby="photo-heading">
+      <div class="drawer-tools">
+        <button id="photo-previous" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg></button>
+        <button id="photo-next" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg></button>
+        <h2 id="photo-heading"></h2>
+        <button class="dialog-x" aria-label="Close photo viewer"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></button>
+      </div>
+      <img id="photo-view" alt="" />
+      <div class="photo-caption">
+        <span id="photo-label" aria-live="polite"></span>
+        <a id="photo-post" class="text-button" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a>
+      </div>
+    </dialog>
     <dialog id="project-dialog" aria-labelledby="detail-name">
       <div class="drawer-tools">
         <button id="prev" aria-label="Previous project">
