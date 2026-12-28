@@ -122,20 +122,19 @@ const projects = {
   rescue: {
     name: 'Risk2Rescue',
     role: 'Team lead · Smart India Hackathon 2026',
-    repo: 'Risk2Rescue/tree/main/R2R-F5/R2R-F5',
+    repo: 'Final-SiH',
     story: [
-      'A resident wants to see hazards nearby. A field team needs to find a way through them. I led Team Spark in building a prototype that gives each group its own view of the same map.',
+      'A resident wants to see hazards nearby. A field team needs to find a way through them. I led our team in building a prototype that gives each group its own view of the same map.',
       'We pulled in earthquakes from USGS, fire detections from NASA FIRMS and weather from Open-Meteo. We also mapped shelters and evacuation corridors.',
       'Our team finished 12th in VIIT’s internal selection after three rounds.',
     ],
   },
   calendar: {
     name: 'Attendance Tracker',
-    role: 'Developer · VIIT & NSRIT',
-    repo: 'attendance-tracker',
+    role: 'Developer · VIIT, NSRIT & DIET',
     demo: 'https://attendancetracker-rosy-three.vercel.app/',
     story: [
-      'I wanted to know how the rest of my day would affect attendance. The tracker shows each subject, a daily register and a planner for seven- or eight-period days.',
+      'I started with a question between classes. If I attend the rest of today, where does that leave my percentage? The planner separates unmarked periods from absences and adjusts to six, seven or eight periods a day.',
     ],
   },
   campus: {
@@ -148,10 +147,38 @@ const projects = {
       'Students attach documents and follow their request from coordinator to deputy HOD to HOD. Faculty can leave remarks and export records. The portal also helps students draft their letters.',
     ],
   },
+  space: {
+    name: 'LAST WORDS',
+    role: 'NASA Space Apps Challenge · 2026',
+    repo: 'last-words',
+    demo: 'https://last-words1.vercel.app/',
+    story: [
+      'What happens to a spacecraft when nobody hears from it again? This interactive timeline follows eight machines from the Moon to deep space.',
+      'Young readers can explore illustrated stories and try a lunar laser experiment. Each mission also has a deeper account for students and teachers.',
+    ],
+  },
+  terminal: {
+    name: 'CodeConvert AI',
+    role: 'Developer tools · React & Monaco',
+    repo: 'codeconvert-ai',
+    story: [
+      'Binary search is a good way to see where languages differ. Start with the same algorithm, compare its loop bounds and types, then read the explanation beside each version.',
+      'The demo includes eight examples in 13 languages. For custom input, the app can use a configured AI provider or a local Ollama model.',
+    ],
+  },
+  tape: {
+    name: 'Playlist Copier',
+    role: 'Desktop utility · Python & Tkinter',
+    repo: 'ytmusic_playlist_copier',
+    story: [
+      'Sometimes I just want the names of the tracks in a playlist. This desktop app keeps the original order and removes duplicate title and artist pairs.',
+      'Copy the list to the clipboard, save plain text or export a two-column CSV. Only playlist metadata is collected. The audio stays on YouTube Music.',
+    ],
+  },
 };
 const cards = all('.project-card');
 const filters = all('[data-filter]');
-let visibleProjects = Object.keys(projects);
+let visibleProjects = cards.map(card => card.querySelector('[data-project]').dataset.project);
 for (const button of filters) {
   button.onclick = () => {
     if (button.getAttribute('aria-pressed') === 'true') return;
@@ -188,13 +215,17 @@ function showProject(id, direction = 1) {
   const project = projects[id];
   $('#detail-name').textContent = project.name;
   $('#detail-role').textContent = project.role;
-  $('#detail-image').src = 'assets/' + id + '.webp';
+  const cover = document.querySelector('[data-project="' + id + '"] img');
+  const detailImage = $('#detail-image');
+  detailImage.src = cover.src;
+  detailImage.alt = cover.alt;
+  detailImage.classList.toggle('sprite', cover.classList.contains('sprite'));
   $('#detail-copy').replaceChildren(...project.story.map((text) => element('p', text)));
   $('#planner').hidden = id !== 'calendar';
   const links = $('#detail-links');
   links.replaceChildren();
   if (project.demo) links.append(externalLink('Launch project ↗', project.demo, 'button main-btn'));
-  links.append(externalLink('View on GitHub ↗', github + project.repo, 'button alt-btn'));
+  if (project.repo) links.append(externalLink('View on GitHub ↗', github + project.repo, 'button alt-btn'));
   $('#position').textContent = visibleProjects.indexOf(id) + 1 + ' / ' + visibleProjects.length;
   $('#prev').hidden = $('#next').hidden = visibleProjects.length === 1;
   if (drawer.open) reveal($('.drawer-content'), 'translateX(' + direction * 18 + 'px)', 250);
@@ -241,12 +272,12 @@ function displayRepos() {
   const matches = repoData.repos.filter((repo) =>
     [repo.name, repo.description, repo.language].join(' ').toLowerCase().includes(query),
   );
-  const origin = repoData.source === 'live' ? 'GitHub' : 'Saved list';
+  const origin = repoData.source === 'live' ? 'Live from GitHub' : 'Saved list';
   repoStatus.textContent =
     matches.length +
     ' of ' +
     repoData.repos.length +
-    ' repositories · ' +
+    ' public repositories · ' +
     (repoData.message || origin + ' · ' + repoData.asOf);
   const list = $('#repo-list');
   list.replaceChildren(
@@ -257,7 +288,7 @@ function displayRepos() {
       const facts = [
         repo.language,
         repo.stars ? '★ ' + repo.stars : '',
-        'Updated ' + repo.updated.slice(0, 10),
+        repo.updated ? 'Updated ' + repo.updated.slice(0, 10) : '',
       ];
       link.append(element('small', facts.filter(Boolean).join(' · '), 'repo-meta'));
       return link;
@@ -269,16 +300,49 @@ async function loadRepositories(refresh) {
   const action = $('#repo-refresh');
   if (action.disabled) return;
   action.disabled = true;
-  repoStatus.textContent = refresh ? 'Checking GitHub…' : 'Loading repositories…';
+  repoStatus.textContent = 'Checking GitHub…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 7000);
   try {
-    const response = await fetch(refresh ? '/api/repos?refresh=1' : 'assets/repos.json');
-    if (!response.ok) throw new Error('Unavailable');
-    repoData = await response.json();
+    if (!repoData) {
+      try {
+        const saved = await fetch('assets/repos.json?v=2');
+        if (saved.ok) {
+          repoData = await saved.json();
+          displayRepos();
+        }
+      } catch { /* Still try the live public list below. */ }
+    }
+    // GitHub Pages serves static files, so no local server route is required.
+    const response = await fetch(
+      'https://api.github.com/users/SakkuruBhomic/repos?type=owner&sort=updated&per_page=100',
+      { credentials: 'omit', cache: refresh ? 'no-store' : 'default', signal: controller.signal },
+    );
+    if (!response.ok) throw new Error('GitHub unavailable');
+    const data = await response.json();
+    const repos = data
+      .filter(item => item.private === false && item.owner?.login === 'SakkuruBhomic')
+      .map(item => ({
+        name: item.name,
+        description: item.description,
+        language: item.language,
+        updated: item.updated_at,
+        stars: item.stargazers_count,
+        url: github + encodeURIComponent(item.name),
+      }));
+    repoData = { repos, source: 'live', asOf: new Date().toISOString().slice(0, 10) };
     displayRepos();
   } catch {
-    repoStatus.textContent = 'Couldn’t load repositories. ';
-    repoStatus.append(externalLink('Open GitHub ↗', github));
+    if (repoData) {
+      repoData.message = 'Showing ' + (repoData.source === 'live' ? 'last sync' : 'saved list') +
+        ' from ' + repoData.asOf + ' · Live update unavailable';
+      displayRepos();
+    } else {
+      repoStatus.textContent = 'GitHub is unavailable. ';
+      repoStatus.append(externalLink('Visit the profile ↗', github));
+    }
   } finally {
+    clearTimeout(timeout);
     action.disabled = false;
   }
 }
